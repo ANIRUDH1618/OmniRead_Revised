@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #f5f2eb;
+  --color-cream-200: #e6e2d6;
+  --color-cream-900: #1c1917;
+
+  --color-ink-600: #52525b;
+  --color-ink-700: #27272A;
+  --color-ink-800: #18181B;
+  --color-ink-900: #0F0F10;
+
+  --color-vermilion: #ea580c;
+  --color-accent: #d97706;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-cream-50 text-ink-900 dark:bg-ink-900 dark:text-gray-200 font-sans h-screen flex overflow-hidden transition-colors duration-300;
+  }
+
+  /* Force the React root container to fill the entire flex body */
+  #root {
+    @apply w-full h-full flex-1;
+  }
+}
+
+/* Custom Global Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-50);
+  border-left: 1px solid var(--color-cream-200);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--color-ink-900);
+  border-left: 1px solid var(--color-ink-700);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cream-200);
+  border-radius: 10px;
+  border: 2px solid var(--color-cream-50);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-ink-700);
+  border: 2px solid var(--color-ink-900);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-vermilion);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-vermilion);
+}
